@@ -1,0 +1,223 @@
+/* =====================
+   Root / Theme
+===================== */
+:root {
+  --bg: #0b0f1a;
+  --glass: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.15);
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.65);
+  --primary: #4f9cff;
+  --danger: #ff4f4f;
+  --radius: 18px;
+  --blur: 24px;
+}
+
+/* =====================
+   Reset
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =====================
+   Background Liquid
+===================== */
+.background-blur {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, #4f9cff55, transparent 40%),
+    radial-gradient(circle at 80% 70%, #9f7bff55, transparent 40%);
+  filter: blur(120px);
+  z-index: -1;
+}
+
+/* =====================
+   Header
+===================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 24px;
+}
+
+.glass-header {
+  backdrop-filter: blur(var(--blur));
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.02)
+  );
+  border-bottom: 1px solid var(--border);
+  box-shadow:
+    inset 0 -1px 0 rgba(255,255,255,0.1),
+    0 12px 30px rgba(0,0,0,0.35);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 150px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+  animation: logoFloat 6s ease-in-out infinite;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
+
+/* =====================
+   Layout
+===================== */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 32px 24px;
+}
+
+.with-header {
+  padding-top: 40px;
+}
+
+/* =====================
+   Toolbar
+===================== */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+/* =====================
+   Cards
+===================== */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  padding: 20px;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* =====================
+   Table
+===================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 12px;
+  text-align: left;
+}
+
+th {
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+tbody tr {
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+  transform: scale(1.01);
+}
+
+/* =====================
+   Buttons
+===================== */
+button {
+  border: none;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f9cff, #6ab1ff);
+  color: white;
+  box-shadow: 0 8px 20px rgba(79,156,255,0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.12);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.btn-danger {
+  background: rgba(255,79,79,0.15);
+  color: #ffb3b3;
+}
+
+.btn-danger:hover {
+  background: rgba(255,79,79,0.3);
+}
+
+/* =====================
+   Footer
+===================== */
+.app-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =====================
+   Animations
+===================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
